@@ -96,13 +96,12 @@ NBA_TIER2 = {
     25: (2, ["Jalen Williams", "Chet Holmgren"]),                                        # Thunder
     24: (2, ["De'Aaron Fox", "Dylan Harper", "Stephon Castle"]),                         # Spurs
     7: (2, ["Jamal Murray", "Aaron Gordon"]),                                            # Nuggets
-    16: (2, ["LaMelo Ball", "Rudy Gobert", "Jaden McDaniels"]),                          # Timberwolves
+    16: (2, ["LaMelo Ball", "Rudy Gobert", "Jaden McDaniels", "Ayo Dosunmu"]),                          # Timberwolves
     13: (2, ["Austin Reaves", "Walker Kessler"]),                                        # Lakers
     9: (2, ["Draymond Green", "Jimmy Butler", "Yaxel Lendeborg"]),                                          # Warriors
     26: (2, ["Keyonte George", "Darryn Peterson", "Jaren Jackson Jr.", "Lauri Markkanen"]),  # Jazz
     12: (2, ["Darius Garland", "Brandon Ingram", "Keaton Wagler"]),                      # Clippers
     23: (2, ["Domantas Sabonis", "Darius Acuff"]),                                       # Kings
-    22: (3, ["Ja Morant", "Jrue Holiday", "Damian Lillard", "Deni Avdija"]),             # Trail Blazers
     6: (2, ["Kyrie Irving", "Daniel Gafford", "PJ Washington", "Dereck Lively II"]),     # Mavericks
     29: (2, ["Cameron Boozer", "Cedric Coward", "Zach Edey", "Ty Jerome"]),              # Grizzlies
     17: (2, ["Michael Porter Jr.", "Julius Randle", "Mikel Brown Jr.", "Egor Demin"]),   # Nets
@@ -125,10 +124,14 @@ NBA_ALSO_OFF = {
 #             bench needed when the star plays but both core are out)
 #   star out:                   stays only if both core play AND that many bench play
 #   star plays, both core out:  stays only if that many bench play
+#   (with no core pair, the two bench numbers are simply for star out / star playing)
 NBA_STAR_DEPTH = {
     25: ("Shai Gilgeous-Alexander", ["Jalen Williams", "Chet Holmgren"],
          ["Alex Caruso", "Cason Wallace", "Ajay Mitchell", "Isaiah Hartenstein", "Jared McCain",
           "Aday Mara"], 3, 4),                                                       # Thunder
+    # Trail Blazers (no core pair): Avdija out, 4 of these 5 must play; Avdija playing, 3 of 5
+    22: ("Deni Avdija", [], ["Damian Lillard", "Jrue Holiday", "Ja Morant", "Donovan Clingan",
+                             "Toumani Camara"], 4, 3),
 }
 # Return games: the player's first regular-season game AT the host's arena that he
 # actually plays in. If he's listed Out for it (or didn't play), the next visit counts,
@@ -1683,7 +1686,7 @@ def nba_injury_reason(event):
                     return (f"{star} out, and " + (f"{', '.join(_athlete_name(team, a) for a in out(core))} out"
                             if out(core) else f"only {bench_playing} of {len(bench)} bench playing"))
             elif len(out(core)) == len(core) and bench_playing < bench_needed_no_core:
-                return f"{' and '.join(core)} out, and only {bench_playing} of {len(bench)} bench playing"
+                return (f"{' and '.join(core)} out, and " if core else "") + f"only {bench_playing} of {len(bench)} bench playing"
             continue
         for group in NBA_ALSO_OFF.get(team, []):
             if len(nba_listed_ids(team, group)) == len(group) and len(out(group)) == len(group):
