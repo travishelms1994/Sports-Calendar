@@ -53,7 +53,7 @@ NBA_EARLY_GROUP = [
     25, 24, 7, 16, 13,              # Thunder, Spurs, Nuggets, Timberwolves, Lakers
     18, 20, 2, 8, 5, 14, 28,        # Knicks, 76ers, Celtics, Pistons, Cavaliers, Heat, Raptors
 ]
-NBA_EARLY_GROUP_UNTIL = (11, 16)   # (month, day), last day included; top-6 seeds take over Nov 17
+NBA_EARLY_GROUP_UNTIL = (11, 16)   # (month, day), last day included; top-8 seeds take over Nov 17
 # Injury rules (regular season only). A game comes off the calendar when, for
 # EITHER team, a Tier 1 star is out, or that team's Tier 2 threshold is met.
 # "Out" = listed Out or Doubtful (Questionable or better counts as playing),
@@ -149,16 +149,16 @@ NBA_RETURN_GAMES = [
 NBA_STAR_VISITS = [
     (3945274, "Luka", 13, 6, "Luka in Dallas"),   # Lakers @ Mavericks while Luka is a Laker
 ]
-# and every game between two teams that are currently top-6 seeds in their
-# conference (re-checked every run as standings change): top-6 vs top-6 from
-# November 17, widening to top-8 vs top-8 from January 1. Only games in the
+# and every game between two teams that are currently top-8 seeds in their
+# conference (re-checked every run as standings change), from
+# November 17 to the end of the regular season. Only games in the
 # NBA_SEED_WINDOW_DAYS after the later of today and Nov 17 are added, so
 # far-off games don't come and go while the standings move.
 # ((month, day) the tier starts, top N seeds)
-NBA_SEED_TIERS = [((11, 17), 6), ((1, 1), 8)]
+NBA_SEED_TIERS = [((11, 17), 8)]
 NBA_SEED_WINDOW_DAYS = 28
-# Seeds shown on NBA titles, all season: #1-6 on games through Dec 31, #1-8 from Jan 1.
-NBA_SEED_DISPLAY_TIERS = [((7, 1), 6), ((1, 1), 8)]
+# Seeds shown on NBA titles, all season: #1-8.
+NBA_SEED_DISPLAY_TIERS = [((7, 1), 8)]
 NBA_TOP_SEEDS = max(n for _, n in NBA_SEED_TIERS)
 NBA_CHRISTMAS = True   # every Christmas Day game
 NBA_LOCAL_TV = "League Pass"
