@@ -413,8 +413,8 @@ for _group in CBB_RIVALRY_GROUPS:
 # Michigan State, Villanova, Indiana, Louisville, Arizona, Gonzaga, Syracuse, Florida, Michigan
 CBB_BIG_PROGRAMS = [153, 150, 96, 2305, 41, 26, 127, 222, 84, 97, 12, 2250, 183, 57, 130]
 CBB_RIVALRIES += _all_pairs(CBB_BIG_PROGRAMS)
-# Power Four conference title games, always included.
-CFB_TITLE_GAMES = ("ACC Championship", "Big 12 Championship", "Big Ten Championship", "SEC Championship")
+# FBS conference title games (all ten conferences), always included.
+CFB_TITLE_GAMES = True   # every FBS conference title game (ESPN note ends in "Championship")
 
 # U.S. national teams: every men's Gold Cup game, men's Nations League Finals games
 # (semifinal, final, 3rd place), and every women's World Cup game.
@@ -1246,7 +1246,7 @@ def college_football():
                               f"&dates={nfl_season()}&groups=80&limit=300")
             for ev in data.get("events", []):
                 note = _note(ev["competitions"][0])
-                if note in CFB_TITLE_GAMES and not _involves_tcu(ev):
+                if note.endswith(" Championship") and not _involves_tcu(ev):
                     for c in ev["competitions"][0].get("competitors", []):   # this week's ranks
                         c["curatedRank"] = {"current": cfb_ranks().get((c.get("team") or {}).get("id"), 99)}
                     matchup = _matchup(ev["competitions"][0], rank=True, use_location=True)[0]
