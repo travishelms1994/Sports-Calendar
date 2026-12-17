@@ -68,7 +68,7 @@ NBA_TIER1 = {
     2: ["Jayson Tatum"],                           # Celtics
     8: ["Cade Cunningham"],                        # Pistons
     5: ["Donovan Mitchell"],                       # Cavaliers
-    14: ["Giannis Antetokounmpo", "Bam Adebayo"],  # Heat
+    14: ["Giannis Antetokounmpo"],                 # Heat
     28: ["Kawhi Leonard"],                         # Raptors
     1: ["Jalen Johnson"],                          # Hawks
     11: ["Tyrese Haliburton"],                     # Pacers
@@ -84,6 +84,7 @@ NBA_TIER1 = {
 }
 # Tier 2: team id -> (how many out takes the game off, core players)
 NBA_TIER2 = {
+    14: (2, ["Bam Adebayo", "Davion Mitchell"]),                                          # Heat
     18: (2, ["Karl-Anthony Towns", "OG Anunoby", "Mikal Bridges", "Josh Hart"]),                      # Knicks
     20: (3, ["Joel Embiid", "LeBron James", "Jaylen Brown", "Tyrese Maxey", "VJ Edgecombe"]),  # 76ers
     2: (2, ["Paul George", "Derrick White", "Payton Pritchard"]),                        # Celtics
