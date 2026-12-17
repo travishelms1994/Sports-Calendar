@@ -76,7 +76,6 @@ NBA_TIER1 = {
     25: ["Shai Gilgeous-Alexander"],               # Thunder
     24: ["Victor Wembanyama"],                     # Spurs
     7: ["Nikola Jokic", "Jamal Murray"],           # Nuggets
-    16: ["Anthony Edwards"],                       # Timberwolves
     13: ["Luka Doncic"],                           # Lakers
     9: ["Stephen Curry"],                          # Warriors
     21: ["Devin Booker"],                          # Suns
@@ -96,7 +95,6 @@ NBA_TIER2 = {
     27: (2, ["Anthony Davis", "AJ Dybantsa", "Trae Young", "Kyshawn George"]),                             # Wizards
     25: (2, ["Jalen Williams", "Chet Holmgren"]),                                        # Thunder
     24: (2, ["De'Aaron Fox", "Dylan Harper", "Stephon Castle"]),                         # Spurs
-    16: (2, ["LaMelo Ball", "Rudy Gobert", "Jaden McDaniels", "Ayo Dosunmu"]),                          # Timberwolves
     13: (2, ["Austin Reaves", "Walker Kessler"]),                                        # Lakers
     9: (2, ["Draymond Green", "Jimmy Butler", "Yaxel Lendeborg", "Brandin Podziemski"]),                                          # Warriors
     26: (2, ["Keyonte George", "Darryn Peterson", "Jaren Jackson Jr.", "Lauri Markkanen"]),  # Jazz
@@ -133,6 +131,8 @@ NBA_STAR_DEPTH = {
     # Trail Blazers (no core pair): Avdija out, 4 of these 5 must play; Avdija playing, 3 of 5
     22: ("Deni Avdija", [], ["Damian Lillard", "Jrue Holiday", "Ja Morant", "Donovan Clingan",
                              "Toumani Camara"], 4, 3),
+    # Timberwolves (no core pair): Edwards out, 3 of these 4 must play; Edwards playing, 2 of 4
+    16: ("Anthony Edwards", [], ["LaMelo Ball", "Rudy Gobert", "Jaden McDaniels", "Ayo Dosunmu"], 3, 2),
 }
 # Return games: the player's first regular-season game AT the host's arena that he
 # actually plays in. If he's listed Out for it (or didn't play), the next visit counts,
