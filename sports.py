@@ -75,7 +75,7 @@ NBA_TIER1 = {
     4: ["Caleb Wilson"],                           # Bulls
     25: ["Shai Gilgeous-Alexander"],               # Thunder
     24: ["Victor Wembanyama"],                     # Spurs
-    7: ["Nikola Jokic"],                           # Nuggets
+    7: ["Nikola Jokic", "Jamal Murray"],           # Nuggets
     16: ["Anthony Edwards"],                       # Timberwolves
     13: ["Luka Doncic"],                           # Lakers
     9: ["Stephen Curry"],                          # Warriors
@@ -95,22 +95,22 @@ NBA_TIER2 = {
     27: (2, ["Anthony Davis", "AJ Dybantsa", "Trae Young"]),                             # Wizards
     25: (2, ["Jalen Williams", "Chet Holmgren"]),                                        # Thunder
     24: (2, ["De'Aaron Fox", "Dylan Harper", "Stephon Castle"]),                         # Spurs
-    7: (2, ["Jamal Murray", "Aaron Gordon"]),                                            # Nuggets
     16: (2, ["LaMelo Ball", "Rudy Gobert", "Jaden McDaniels", "Ayo Dosunmu"]),                          # Timberwolves
     13: (2, ["Austin Reaves", "Walker Kessler"]),                                        # Lakers
     9: (2, ["Draymond Green", "Jimmy Butler", "Yaxel Lendeborg"]),                                          # Warriors
     26: (2, ["Keyonte George", "Darryn Peterson", "Jaren Jackson Jr.", "Lauri Markkanen"]),  # Jazz
-    12: (2, ["Darius Garland", "Brandon Ingram", "Keaton Wagler"]),                      # Clippers
+    12: (2, ["Darius Garland", "Brandon Ingram", "Keaton Wagler", "Aaron Gordon"]),      # Clippers
     23: (2, ["Domantas Sabonis", "Darius Acuff"]),                                       # Kings
     6: (2, ["Kyrie Irving", "Daniel Gafford", "PJ Washington", "Dereck Lively II"]),     # Mavericks
     29: (2, ["Cameron Boozer", "Cedric Coward", "Zach Edey", "Ty Jerome"]),              # Grizzlies
-    17: (2, ["Michael Porter Jr.", "Julius Randle", "Mikel Brown Jr.", "Egor Demin"]),   # Nets
-    3: (3, ["Zion Williamson", "Trey Murphy III", "Herbert Jones", "Dejounte Murray", "Derik Queen"]),  # Pelicans
+    17: (2, ["Trey Murphy III", "Julius Randle", "Mikel Brown Jr.", "Egor Demin"]),   # Nets
+    3: (3, ["Zion Williamson", "Michael Porter Jr.", "Herbert Jones", "Jeremiah Fears", "Derik Queen",
+            "Saddiq Bey"]),  # Pelicans
     15: (2, ["Tyler Herro", "Myles Turner", "Brayden Burries"]),                         # Bucks
     1: (3, ["CJ McCollum", "Aaron Wiggins", "Onyeka Okongwu", "Dyson Daniels",
             "Nickeil Alexander-Walker"]),                                                 # Hawks
     4: (2, ["Norman Powell", "Josh Giddey", "Matas Buzelis"]),                           # Bulls
-    21: (2, ["Dillon Brooks", "Jalen Green", "Miles Bridges"]),                          # Suns
+    21: (2, ["Dillon Brooks", "Dejounte Murray", "Miles Bridges"]),                          # Suns
     28: (2, ["Scottie Barnes", "RJ Barrett", "Collin Murray-Boyles"]),                   # Raptors
 }
 # Team overrides on top of the tiers.
@@ -1670,6 +1670,21 @@ def nba_listed_ids(team_id, names):
     return ids
 
 
+def nba_rule_players():
+    """{team id: every player named in that team's injury rules}."""
+    players = {}
+    for team, names in NBA_TIER1.items():
+        players.setdefault(team, []).extend(names)
+    for team, (_, names) in NBA_TIER2.items():
+        players.setdefault(team, []).extend(names)
+    for team, groups in NBA_ALSO_OFF.items():
+        for group in groups:
+            players.setdefault(team, []).extend(group)
+    for team, (star, core, bench, *_) in NBA_STAR_DEPTH.items():
+        players.setdefault(team, []).extend([star] + core + bench)
+    return players
+
+
 def nba_injury_reason(event):
     """Why a regular-season game should come off (a listed star out, or a team's
     Tier 2 threshold met), or None to keep it. Out = Out or Doubtful."""
@@ -2302,12 +2317,20 @@ def main():
         print(f"{source.__name__:16} {kept:4} events")
 
     # A listed injury-rule player who's no longer on that team's roster (traded,
-    # waived): flag it on the calendar so the rule gets updated.
-    teams = {t["team"]["id"]: t["team"]["name"] for t in (fetch_json(f"{ESPN}/basketball/nba/teams")
+    # waived): flag it on the calendar so the rule gets updated. Every listed
+    # player on every team is checked each run, whether or not that team has a
+    # game on the calendar.
+    for team, names in nba_rule_players().items():
+        nba_listed_ids(team, names)
+    teams = {int(t["team"]["id"]): t["team"]["name"] for t in (fetch_json(f"{ESPN}/basketball/nba/teams")
              .get("sports") or [{}])[0].get("leagues", [{}])[0].get("teams", [])} if NBA_INJURY_WARNINGS else {}
     for name, team in NBA_INJURY_WARNINGS:
+        for other in teams:   # where he is now
+            nba_listed_ids(other, [])
+        now = next((teams[t] for t, r in _NBA_ROSTERS.items() if t != team and _player_key(name) in r), None)
+        where = f"now on the {now}" if now else "not on any NBA roster"
         events.append(Event(uid=f"nba-injury-list-{_player_key(name).replace(' ', '-')}-{team}",
-                            title=f"⚠️ Check NBA injury lists: {name} isn't on the {teams.get(str(team), team)} roster",
+                            title=f"⚠️ Check NBA injury lists: {name} isn't on the {teams.get(team, team)} roster ({where})",
                             start=TODAY, description="He no longer counts for that team's injury rule until the rule is updated.",
                             categories=["NBA"]))
         print(f"NBA injury list warning: {name} not on team {team}")
