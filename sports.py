@@ -84,20 +84,20 @@ NBA_TIER1 = {
 }
 # Tier 2: team id -> (how many out takes the game off, core players)
 NBA_TIER2 = {
-    18: (2, ["Karl-Anthony Towns", "OG Anunoby", "Mikal Bridges"]),                      # Knicks
+    18: (2, ["Karl-Anthony Towns", "OG Anunoby", "Mikal Bridges", "Josh Hart"]),                      # Knicks
     20: (3, ["Joel Embiid", "LeBron James", "Jaylen Brown", "Tyrese Maxey", "VJ Edgecombe"]),  # 76ers
     2: (2, ["Paul George", "Derrick White", "Payton Pritchard"]),                        # Celtics
-    8: (2, ["Jalen Duren", "Ausar Thompson"]),                                           # Pistons
+    8: (2, ["Jalen Duren", "Ausar Thompson", "Duncan Robinson", "Daniss Jenkins"]),                                           # Pistons
     5: (2, ["James Harden", "Evan Mobley", "Jarrett Allen", "Peyton Watson"]),           # Cavaliers
     19: (2, ["Paolo Banchero", "Franz Wagner", "Desmond Bane"]),                         # Magic
     11: (2, ["Pascal Siakam", "Ivica Zubac", "Andrew Nembhard"]),                        # Pacers
     30: (2, ["Kon Knueppel", "Brandon Miller", "Naz Reid"]),                             # Hornets
-    27: (2, ["Anthony Davis", "AJ Dybantsa", "Trae Young"]),                             # Wizards
+    27: (2, ["Anthony Davis", "AJ Dybantsa", "Trae Young", "Kyshawn George"]),                             # Wizards
     25: (2, ["Jalen Williams", "Chet Holmgren"]),                                        # Thunder
     24: (2, ["De'Aaron Fox", "Dylan Harper", "Stephon Castle"]),                         # Spurs
     16: (2, ["LaMelo Ball", "Rudy Gobert", "Jaden McDaniels", "Ayo Dosunmu"]),                          # Timberwolves
     13: (2, ["Austin Reaves", "Walker Kessler"]),                                        # Lakers
-    9: (2, ["Draymond Green", "Jimmy Butler", "Yaxel Lendeborg"]),                                          # Warriors
+    9: (2, ["Draymond Green", "Jimmy Butler", "Yaxel Lendeborg", "Brandin Podziemski"]),                                          # Warriors
     26: (2, ["Keyonte George", "Darryn Peterson", "Jaren Jackson Jr.", "Lauri Markkanen"]),  # Jazz
     12: (2, ["Darius Garland", "Brandon Ingram", "Keaton Wagler", "Aaron Gordon"]),      # Clippers
     23: (2, ["Domantas Sabonis", "Darius Acuff"]),                                       # Kings
