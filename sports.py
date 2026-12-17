@@ -70,7 +70,6 @@ NBA_TIER1 = {
     5: ["Donovan Mitchell"],                       # Cavaliers
     14: ["Giannis Antetokounmpo"],                 # Heat
     28: ["Kawhi Leonard"],                         # Raptors
-    1: ["Jalen Johnson"],                          # Hawks
     11: ["Tyrese Haliburton"],                     # Pacers
     4: ["Caleb Wilson"],                           # Bulls
     25: ["Shai Gilgeous-Alexander"],               # Thunder
@@ -100,13 +99,13 @@ NBA_TIER2 = {
     26: (2, ["Keyonte George", "Darryn Peterson", "Jaren Jackson Jr.", "Lauri Markkanen"]),  # Jazz
     12: (2, ["Darius Garland", "Brandon Ingram", "Keaton Wagler", "Aaron Gordon"]),      # Clippers
     23: (2, ["Domantas Sabonis", "Darius Acuff"]),                                       # Kings
-    6: (2, ["Kyrie Irving", "Daniel Gafford", "PJ Washington", "Dereck Lively II"]),     # Mavericks
-    29: (2, ["Cameron Boozer", "Cedric Coward", "Zach Edey", "Ty Jerome"]),              # Grizzlies
+    6: (2, ["Kyrie Irving", "PJ Washington"]),                                            # Mavericks
+    29: (2, ["Cameron Boozer", "Cedric Coward", "Ty Jerome"]),              # Grizzlies
     17: (2, ["Trey Murphy III", "Julius Randle", "Mikel Brown Jr.", "Egor Demin"]),   # Nets
     3: (3, ["Zion Williamson", "Michael Porter Jr.", "Herbert Jones", "Jeremiah Fears", "Derik Queen",
             "Saddiq Bey"]),  # Pelicans
     15: (2, ["Tyler Herro", "Myles Turner", "Brayden Burries"]),                         # Bucks
-    1: (3, ["CJ McCollum", "Aaron Wiggins", "Onyeka Okongwu", "Dyson Daniels",
+    1: (3, ["Jalen Johnson", "CJ McCollum", "Aaron Wiggins", "Onyeka Okongwu", "Dyson Daniels",
             "Nickeil Alexander-Walker"]),                                                 # Hawks
     4: (2, ["Norman Powell", "Josh Giddey", "Matas Buzelis"]),                           # Bulls
     21: (2, ["Dillon Brooks", "Dejounte Murray", "Miles Bridges"]),                          # Suns
