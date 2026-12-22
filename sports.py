@@ -88,9 +88,9 @@ NBA_TIER2 = {
     2: (2, ["Paul George", "Derrick White", "Payton Pritchard"]),                        # Celtics
     8: (2, ["Jalen Duren", "Ausar Thompson", "Duncan Robinson", "Daniss Jenkins"]),                                           # Pistons
     5: (2, ["James Harden", "Evan Mobley", "Jarrett Allen", "Peyton Watson"]),           # Cavaliers
-    19: (2, ["Paolo Banchero", "Franz Wagner", "Desmond Bane"]),                         # Magic
+    19: (2, ["Paolo Banchero", "Franz Wagner", "Desmond Bane", "Anthony Black"]),                         # Magic
     11: (2, ["Pascal Siakam", "Ivica Zubac", "Andrew Nembhard"]),                        # Pacers
-    30: (2, ["Kon Knueppel", "Brandon Miller", "Naz Reid"]),                             # Hornets
+    30: (2, ["Kon Knueppel", "Brandon Miller", "Naz Reid", "Coby White"]),                             # Hornets
     27: (2, ["Anthony Davis", "AJ Dybantsa", "Trae Young", "Kyshawn George"]),                             # Wizards
     25: (2, ["Jalen Williams", "Chet Holmgren"]),                                        # Thunder
     24: (2, ["De'Aaron Fox", "Dylan Harper", "Stephon Castle"]),                         # Spurs
@@ -100,7 +100,7 @@ NBA_TIER2 = {
     12: (2, ["Darius Garland", "Brandon Ingram", "Keaton Wagler", "Aaron Gordon"]),      # Clippers
     23: (2, ["Domantas Sabonis", "Darius Acuff"]),                                       # Kings
     6: (2, ["Kyrie Irving", "PJ Washington"]),                                            # Mavericks
-    29: (2, ["Cameron Boozer", "Cedric Coward", "Ty Jerome"]),              # Grizzlies
+    29: (2, ["Cameron Boozer", "Cedric Coward", "Ty Jerome", "Cam Spencer"]),              # Grizzlies
     17: (2, ["Trey Murphy III", "Julius Randle", "Mikel Brown Jr.", "Egor Demin"]),   # Nets
     3: (3, ["Zion Williamson", "Michael Porter Jr.", "Herbert Jones", "Jeremiah Fears", "Derik Queen",
             "Saddiq Bey"]),  # Pelicans
